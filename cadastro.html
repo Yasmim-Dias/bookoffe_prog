@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookoffe | Cadastro</title>
+  <link rel="stylesheet" href="style.css" />
+
+  
+
+</head>
+
+<body>
+  <!-- ========================= HEADER ========================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="flor.png" alt="Bookoffe" />
+      </a>
+      <button id="btn-menu" class="menu-toggle" aria-label="Abrir menu">☰</button>
+
+      <nav id="main-nav" class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="cadastro.html">Cadastro</a>
+        <a href="menu.html">Cardápio</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================= CONTEÚDO PRINCIPAL ========================= -->
+  <main class="container">
+    <section class="page-intro" style="margin-top: 2rem;">
+      <h1>Cadastro de Usuário</h1>
+      <p>Crie sua conta para comprar, alugar livros e participar dos eventos do Bookoffe.</p>
+    </section>
+
+    <section class="cards">
+      <article class="card">
+        <h3>Informações Pessoais</h3>
+        <form id="formCadastro" onsubmit="return validarFormulario(event)">
+          <label for="nome">Nome completo:</label>
+          <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo" />
+
+          <label for="telefone">Telefone:</label>
+          <input type="tel" id="telefone" name="telefone" required placeholder="(XX) 9XXXX-XXXX" />
+
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" name="email" required placeholder="exemplo@email.com" />
+
+          <label for="endereco">Endereço:</label>
+          <input type="text" id="endereco" name="endereco" required placeholder="Rua, número, bairro, cidade, CEP" />
+
+          <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #fff" />
+
+          <h3>Informações de Pagamento</h3>
+
+          <label for="cartaoNome">Nome no cartão:</label>
+          <input type="text" id="cartaoNome" name="cartaoNome" required placeholder="Como aparece no cartão" />
+
+          <label for="cartaoNumero">Número do cartão:</label>
+          <input type="text" id="cartaoNumero" name="cartaoNumero" required maxlength="19" placeholder="XXXX XXXX XXXX XXXX" />
+
+          <div style="display: flex; gap: 1rem;">
+            <div style="flex: 1;">
+              <label for="validade">Validade (MM/AA):</label>
+              <input type="text" id="validade" name="validade" required maxlength="5" placeholder="MM/AA" />
+            </div>
+
+            <div style="flex: 1;">
+              <label for="cvv">CVV:</label>
+              <input type="password" id="cvv" name="cvv" required maxlength="3" placeholder="123" />
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem; text-align: center;">
+            <button type="submit" style="background-color: #8b3821; color: #fff; border: none; padding: 0.7rem 1.2rem; border-radius: 8px; cursor: pointer;">Cadastrar</button>
+          </div>
+
+          <p id="mensagem" style="margin-top: 1rem; text-align: center;"></p>
+        </form>
+      </article>
+
+      <article class="card">
+        <h3>Por que pedimos seus dados?</h3>
+        <p>O cadastro é necessário para:</p>
+        <ul style="margin-left: 1rem;">
+          <li>Gerenciar suas compras e alugueis de livros;</li>
+          <li>Garantir segurança no pagamento e devoluções;</li>
+          <li>Permitir acesso a eventos exclusivos do Bookoffe.</li>
+        </ul>
+
+        <p style="margin-top: 1rem; font-size: 0.9rem;">
+          Os dados do cartão são usados apenas para segurança de transações e não ficam armazenados em nossos servidores.
+        </p>
+      </article>
+    </section>
+
+    <section class="cta">
+      <h2>Pronto para explorar o Bookoffe?</h2>
+      <p>Finalize seu cadastro e aproveite nossas ofertas e eventos literários.</p>
+    </section>
+  </main>
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>Bookoffe</strong> — Livraria & Cafeteria</p>
+        <p>Rua das Letras, 123 · Salix Mount</p>
+      </div>
+      <div>
+        <p>&copy; 2025 Bookoffe. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menu responsivo
+    const btnMenu = document.getElementById('btn-menu');
+    const nav = document.getElementById('main-nav');
+    btnMenu.addEventListener('click', () => {
+      nav.classList.toggle('show');
+    });
+
+    // Validação simples do formulário
+    function validarFormulario(e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const msg = document.getElementById('mensagem');
+
+      if (!nome || !email || !telefone) {
+        msg.style.color = 'red';
+        msg.textContent = 'Por favor, preencha todos os campos obrigatórios.';
+        return false;
+      }
+
+      msg.style.color = '#8d965f';
+      msg.textContent = 'Cadastro realizado com sucesso!';
+      e.target.reset();
+      return true;
+    }
+  </script>
+</body>
+</html>
